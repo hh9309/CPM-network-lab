@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  }
+  
+  code, pre, .font-mono {
+    font-family: "Fira Code", monospace;
+  }
+}
+
+/* Elegant light lab scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Grid background pattern for Network sandbox canvas */
+.canvas-grid-pattern {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+}
+
+.canvas-dots-pattern {
+  background-size: 20px 20px;
+  background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
+}
+
+/* Print optimizations */
+@media print {
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
+
+/* Critical task row breathing animation & highlight glow */
+@keyframes criticalRowPulse {
+  0%, 100% {
+    background-color: rgba(255, 241, 242, 0.65);
+    box-shadow: inset 3px 0 0 #F43F5E;
+  }
+  50% {
+    background-color: rgba(254, 226, 226, 0.95);
+    box-shadow: inset 4.5px 0 0 #E11D48, 0 0 10px rgba(225, 29, 72, 0.22);
+  }
+}
+
+.animate-critical-row {
+  animation: criticalRowPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes criticalBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 3.5px rgba(225, 29, 72, 0);
+  }
+}
+
+.animate-critical-badge {
+  animation: criticalBadgePulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+

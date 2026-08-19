@@ -1,0 +1,6 @@
+{
+  "name": "网络计划与项目管理实验室",
+  "description": "一站式运筹学与项目管理网络计划实验平台，集成单代号DAG拓扑沙盒、CPM关键路线六参数前/后推导、PERT三点估计正态分布概率、时间-成本工期压缩(Crashing)、资源均衡/限量优化、Python/NetworkX代码生成与AI智能诊断。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
