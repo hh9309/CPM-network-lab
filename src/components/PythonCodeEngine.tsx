@@ -35,8 +35,8 @@ export const PythonCodeEngine: React.FC<PythonCodeEngineProps> = ({
   const [consoleOutput, setConsoleOutput] = useState<string>("");
 
   const pythonCode = React.useMemo(() => {
-    return generatePythonScript(tasks, cpmResult, pertResult);
-  }, [tasks, cpmResult, pertResult]);
+    return generatePythonScript(tasks, cpmResult);
+  }, [tasks, cpmResult]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(pythonCode);

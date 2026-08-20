@@ -9,14 +9,7 @@ import {
   DollarSign, 
   Users, 
   Compass, 
-  Layers, 
-  TrendingUp, 
-  AlertTriangle,
-  FileCode2,
-  Workflow,
-  Sparkles,
-  ArrowRight,
-  GitCommit
+  Workflow
 } from "lucide-react";
 
 interface OperationsResearchTheoryModalProps {
@@ -38,10 +31,10 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
         </div>
         <div className="space-y-1">
           <h4 className="text-sm font-bold text-slate-900">
-            单代号网络计划技术 (AON / Activity on Node) 理论体系
+            网络计划技术 (AON / Activity on Node) 理论体系
           </h4>
           <p className="text-slate-600 text-[11px]">
-            国家标准 GB/T 13400 网络计划技术规范。单代号网络图以<strong>节点表示工作</strong>，以<strong>箭线表示逻辑关系</strong>，具有无二义性、无需虚工序、易于计算机矩阵处理等核心优势，是现代项目管理与运筹规划的国际主流标准。
+            国家标准 GB/T 13400 网络计划技术规范。网络图以<strong>节点表示工作</strong>，以<strong>箭线表示逻辑关系</strong>，具有无二义性、无需虚工序、易于计算机矩阵处理等核心优势，是现代项目管理与运筹规划的国际主流标准。
           </p>
         </div>
       </div>
@@ -50,20 +43,20 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
       <div className="space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-200 pb-2">
           <Network className="w-4 h-4 text-blue-600" />
-          <span>1. 单代号网络图 (AON) 拓扑建模准则与节点结构规范</span>
+          <span>1. 网络图 (AON) 拓扑建模准则与节点结构规范</span>
         </h4>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Node Structure */}
           <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2.5">
             <div className="font-bold text-slate-900 text-xs flex items-center justify-between">
-              <span>单代号六参数标准矩阵节点</span>
+              <span>六参数标准矩阵节点</span>
               <span className="text-[10px] text-blue-700 font-mono bg-blue-50 px-2 py-0.5 rounded border border-blue-200 font-semibold">
                 标准六参数方格
               </span>
             </div>
             <p className="text-slate-600 text-[11px]">
-              单代号网络图中，每个独立工序由一个矩形节点承载，内部按照统一规范排布六大时间参数与工作属性：
+              网络图中，每个独立工序由一个矩形节点承载，内部按照统一规范排布六大时间参数与工作属性：
             </p>
             
             {/* Visual 6-parameter Grid */}
@@ -91,7 +84,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
           {/* 4 Golden Topology Rules */}
           <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2.5">
             <div className="font-bold text-slate-900 text-xs flex items-center justify-between">
-              <span>单代号网络图绘制四大拓扑准则</span>
+              <span>网络图绘制四大拓扑准则</span>
               <span className="text-[10px] text-emerald-700 font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-semibold">
                 DAG 有向无环图
               </span>
@@ -100,7 +93,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
               <li className="flex items-start space-x-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>① 单一始发与终点节点：</strong>单代号网络图必须且只能有一个起点节点（无紧前工作）和一个终点节点（无紧后工作）。若出现多项起点或终点工序，须设立虚拟 Start/Finish 节点进行收敛。
+                  <strong>① 单一始发与终点节点：</strong>网络图必须且只能有一个起点节点（无紧前工作）和一个终点节点（无紧后工作）。若出现多项起点或终点工序，须设立虚拟 Start/Finish 节点进行收敛。
                 </div>
               </li>
               <li className="flex items-start space-x-2">
@@ -118,7 +111,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
               <li className="flex items-start space-x-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>④ 节点编号单向递增：</strong>箭尾节点的编号必须小于箭头节点的编号（$i &lt; j$），便于矩阵拓扑扫描与动态规划。
+                  <strong>④ 节点编号单向递增：</strong>箭尾节点的编号必须小于箭头节点的编号（i &lt; j），便于矩阵拓扑扫描与动态规划。
                 </div>
               </li>
             </ul>
@@ -130,7 +123,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
       <div className="space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-200 pb-2">
           <Calculator className="w-4 h-4 text-emerald-600" />
-          <span>2. 单代号 CPM 关键路径法六大时间参数严密数学递推算法</span>
+          <span>2. CPM 关键路径法六大时间参数严密数学递推算法</span>
         </h4>
         
         <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 text-emerald-400 font-mono text-[11px] space-y-2.5 shadow-inner">
@@ -166,7 +159,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
       <div className="space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-200 pb-2">
           <Compass className="w-4 h-4 text-cyan-600" />
-          <span>3. 单代号时差本质剖析：总时差 (TF) 与自由时差 (FF) 的管理应用法则</span>
+          <span>3. 时差本质剖析：总时差 (TF) 与自由时差 (FF) 的管理应用法则</span>
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-3.5 bg-cyan-50/60 rounded-xl border border-cyan-100 space-y-2">
@@ -207,10 +200,10 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
       <div className="space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-200 pb-2">
           <Activity className="w-4 h-4 text-indigo-600" />
-          <span>4. 单代号 PERT 计划评审技术与三点估计正态分布模型</span>
+          <span>4. PERT 计划评审技术与三点估计正态分布模型</span>
         </h4>
         <p className="text-slate-600 text-[11px]">
-          在不确定性工程环境中，单代号网络节点采用基于 Beta 分布的三点估计法评估随机工期风险：
+          在不确定性工程环境中，网络节点采用基于 Beta 分布的三点估计法评估随机工期风险：
         </p>
         <div className="p-4 bg-indigo-50/60 rounded-xl border border-indigo-100 font-mono text-[11px] space-y-2 text-indigo-950">
           <div>• <strong>三点参数估计</strong>：乐观工期 a（概率 ≤ 1%）、最可能工期 m（Mode 众数）、悲观工期 b（概率 ≥ 99%）</div>
@@ -226,7 +219,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
       <div className="space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-200 pb-2">
           <DollarSign className="w-4 h-4 text-amber-600" />
-          <span>5. 单代号网络计划的工期-成本优化 (Crashing / Time-Cost Trade-off)</span>
+          <span>5. 网络计划的工期-成本优化 (Crashing / Time-Cost Trade-off)</span>
         </h4>
         <div className="p-4 bg-amber-50/50 rounded-xl border border-amber-100 text-slate-700 space-y-2 text-[11px]">
           <div>
@@ -234,9 +227,9 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
             <span className="font-mono font-semibold text-amber-900"> S = ΔC / ΔT = (赶工直接费 - 正常直接费) / (正常工期 - 极限工期)</span>（即压缩每天工期所增加的额外直接成本）。
           </div>
           <div>
-            <strong>单代号迭代压缩四步法：</strong>
+            <strong>迭代压缩四步法：</strong>
             <ol className="list-decimal pl-4 space-y-1 mt-1.5">
-              <li>计算初始单代号网络计划的关键路线与计算总工期 Tc；</li>
+              <li>计算初始网络计划的关键路线与计算总工期 Tc；</li>
               <li>在<strong>关键路线上</strong>寻找赶工费用率 S 最小的关键工序作为优先压缩对象；</li>
               <li>若压缩导致非关键线路的总时差归零并形成<strong>并列关键线路</strong>，则必须在所有并列关键线路上<strong>组合协同压缩</strong>，使组合费率 ∑ S 最小；</li>
               <li>当追加的直接费率超过每天节省的现场间接管理费与早完工奖励时（或达到不可逾越的技术极限工期），达到数学最优工期成本平衡点。</li>
@@ -249,7 +242,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
       <div className="space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-200 pb-2">
           <Users className="w-4 h-4 text-rose-600" />
-          <span>6. 单代号网络计划的资源优化理论：资源均衡 vs 资源有限</span>
+          <span>6. 网络计划的资源优化理论：资源均衡 vs 资源有限</span>
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-3.5 bg-rose-50/50 rounded-xl border border-rose-100 space-y-2">
@@ -272,10 +265,10 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
       <div className="space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-200 pb-2">
           <Workflow className="w-4 h-4 text-slate-700" />
-          <span>7. 单代号网络图的计算机数据结构与拓扑算法实现</span>
+          <span>7. 网络图的计算机数据结构与拓扑算法实现</span>
         </h4>
         <div className="p-4 bg-slate-900 rounded-xl border border-slate-800 text-slate-200 font-mono text-[11px] space-y-2">
-          <div className="text-blue-400 font-bold">// 单代号拓扑排序 (Kahn's Algorithm) 与动态规划六参数求解</div>
+          <div className="text-blue-400 font-bold">// 拓扑排序 (Kahn's Algorithm) 与动态规划六参数求解</div>
           <div>1. <strong>入度数组与拓扑队列</strong>：计算每个节点入度 in_degree[u]。将所有入度为 0 的起点压入队列，执行广度优先扫描，生成拓扑有序序列 topological_order。</div>
           <div>2. <strong>前推 DP 求解</strong>：按拓扑升序，令 ES[v] = max(EF[u] for u in Pred[v])，EF[v] = ES[v] + Duration[v]，时间复杂度严格为 O(V + E)。</div>
           <div>3. <strong>逆推 DP 求解</strong>：按拓扑逆序，令 LF[u] = min(LS[v] for v in Succ[u])，LS[u] = LF[u] - Duration[u]，时间复杂度 O(V + E)。</div>
@@ -304,9 +297,9 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold">单代号网络计划理论与运筹全手册</h3>
+              <h3 className="text-sm font-bold">网络计划理论与运筹全手册</h3>
               <p className="text-[11px] text-slate-400">
-                单代号网络图 (AON) · CPM六参数推导 · 时差理论 · PERT概率 · 赶工优化 · 资源均衡
+                网络图 (AON) · CPM六参数推导 · 时差理论 · PERT概率 · 赶工优化 · 资源均衡
               </p>
             </div>
           </div>
@@ -328,7 +321,7 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
         {/* Footer */}
         <div className="p-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
           <span className="text-[11px] text-slate-500 font-mono">
-            GB/T 13400 单代号网络计划技术标准 · 运筹学建模手册
+            GB/T 13400 网络计划技术标准 · 运筹学建模手册
           </span>
           {onClose && (
             <button
@@ -344,4 +337,3 @@ export const OperationsResearchTheoryModal: React.FC<OperationsResearchTheoryMod
     </div>
   );
 };
-

@@ -94,13 +94,13 @@ export function calculatePERT(tasks: Task[], cpmResult: CPMResult): PERTResult {
   const criticalSet = new Set(criticalPath);
 
   tasks.forEach((t) => {
-    const m = Number(t.duration) || 0;
+    const m = t.mostLikelyDuration !== undefined ? Number(t.mostLikelyDuration) : Number(t.duration) || 0;
     const a = t.optDuration !== undefined ? Number(t.optDuration) : m;
     const b = t.pessDuration !== undefined ? Number(t.pessDuration) : m;
 
     // Te = (a + 4m + b) / 6
     const te = (a + 4 * m + b) / 6;
-    // Variance = ((b - a) / 6)^2
+    // Variance = ((b - a) / 6)^2 = ((P - O) / 6)^2
     const stdDev = Math.max(0, (b - a) / 6);
     const variance = Math.pow(stdDev, 2);
 

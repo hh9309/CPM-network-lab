@@ -35,7 +35,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
     md += `- **关键路径数量:** ${cpmResult.criticalPaths.length} 条 (关键工序 ${cpmResult.criticalTaskIds.size} 项)\n`;
     md += `- **PERT 期望总工期 (Te):** ${pertResult.criticalExpectedDuration.toFixed(2)} 天\n`;
     md += `- **PERT 关键路线工期方差 (σp²):** ${pertResult.criticalVariance.toFixed(2)} (标准差 σp = ±${pertResult.criticalStdDev.toFixed(2)} 天)\n`;
-    md += `- **资源日上限约束:** ${resourceResult.limitThreshold} 单位/天 (当前峰值负荷 ${resourceResult.peakResourceUsage}，超载天数 ${resourceResult.overloadedDaysCount} 天)\n\n`;
+    md += `- **资源日上限约束:** ${resourceResult.limitThreshold} 单位/天 (当前峰值负荷 ${resourceResult.maxDailyEarly}，超载天数 ${resourceResult.overloadedDaysCount} 天)\n\n`;
 
     // Part 2
     md += `## 二、 关键路线与工序拓扑依赖分析\n\n`;
@@ -105,7 +105,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
         pertExpectedDuration: pertResult.criticalExpectedDuration,
         pertStdDev: pertResult.criticalStdDev,
         pertVariance: pertResult.criticalVariance,
-        peakResource: resourceResult.peakResourceUsage,
+        peakResource: resourceResult.maxDailyEarly,
         resourceLimit: resourceResult.limitThreshold,
       },
       part2_CriticalPaths: cpmResult.criticalPaths,
@@ -261,7 +261,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
             <div className="p-3 bg-slate-50/70 rounded-lg text-xs text-slate-600 leading-relaxed border border-slate-200/80">
               本项目共有 <strong>{tasks.length} 项</strong> 单项工序，其中关键工序 <strong>{cpmResult.criticalTaskIds.size} 项</strong>，
               非关键工序 <strong>{tasks.length - cpmResult.criticalTaskIds.size} 项</strong>。
-              日资源最高负荷为 <strong>{resourceResult.peakResourceUsage}</strong>（设定的日限量阈值为 <strong>{resourceResult.limitThreshold}</strong>，当前超载天数 <strong>{resourceResult.overloadedDaysCount} 天</strong>）。
+              日资源最高负荷为 <strong>{resourceResult.maxDailyEarly}</strong>（设定的日限量阈值为 <strong>{resourceResult.limitThreshold}</strong>，当前超载天数 <strong>{resourceResult.overloadedDaysCount} 天</strong>）。
             </div>
           </div>
 

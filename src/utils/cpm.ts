@@ -142,18 +142,20 @@ export function calculateCPM(tasks: Task[]): CPMResult {
     const ef = efMap.get(taskId)!;
     const ls = lsMap.get(taskId)!;
     const lf = lfMap.get(taskId)!;
-    const tf = Math.max(0, ls - es);
+    const rawTF = ls - es;
+    const tf = Math.max(0, Math.round(rawTF * 1000) / 1000);
 
     const succs = successorsMap.get(taskId) || [];
-    let ff = 0;
+    let rawFF = 0;
     if (succs.length > 0) {
       const minSuccES = Math.min(...succs.map((s) => esMap.get(s)!));
-      ff = Math.max(0, minSuccES - ef);
+      rawFF = minSuccES - ef;
     } else {
-      ff = Math.max(0, projectDuration - ef);
+      rawFF = projectDuration - ef;
     }
+    const ff = Math.max(0, Math.round(rawFF * 1000) / 1000);
 
-    const isCritical = tf === 0;
+    const isCritical = Math.abs(rawTF) < 0.001 || tf === 0;
     if (isCritical) {
       criticalTaskIds.add(taskId);
     }
@@ -177,18 +179,24 @@ export function calculateCPM(tasks: Task[]): CPMResult {
 
   // 5. Find all Critical Paths (DFS from start tasks to end tasks along critical tasks)
   const criticalPaths: string[][] = [];
-  const startTasks = topologicalOrder.filter((id) => (predecessorsMap.get(id) || []).length === 0 && criticalTaskIds.has(id));
+  const startTasks = topologicalOrder.filter(
+    (id) =>
+      ((predecessorsMap.get(id) || []).length === 0 || (esMap.get(id) ?? 0) === 0) &&
+      criticalTaskIds.has(id)
+  );
 
   function findCriticalPathsDFS(currentId: string, currentPath: string[]) {
     const nextPath = [...currentPath, currentId];
     const succs = (successorsMap.get(currentId) || []).filter((s) => criticalTaskIds.has(s));
 
-    // Check if valid critical link: EF(current) === ES(succ)
-    const validSuccs = succs.filter((s) => efMap.get(currentId) === esMap.get(s));
+    // Check if valid critical link: EF(current) === ES(succ) with tolerance
+    const validSuccs = succs.filter(
+      (s) => Math.abs((efMap.get(currentId) ?? 0) - (esMap.get(s) ?? 0)) < 0.001
+    );
 
     if (validSuccs.length === 0) {
       // Check if this task reaches project duration
-      if (efMap.get(currentId) === projectDuration) {
+      if (Math.abs((efMap.get(currentId) ?? 0) - projectDuration) < 0.001) {
         criticalPaths.push(nextPath);
       }
       return;
@@ -202,6 +210,14 @@ export function calculateCPM(tasks: Task[]): CPMResult {
   startTasks.forEach((startId) => {
     findCriticalPathsDFS(startId, []);
   });
+
+  // Fallback: If no start-to-end full path found but critical tasks exist, assemble longest critical chain
+  if (criticalPaths.length === 0 && criticalTaskIds.size > 0) {
+    const sortedCritical = topologicalOrder.filter((id) => criticalTaskIds.has(id));
+    if (sortedCritical.length > 0) {
+      criticalPaths.push(sortedCritical);
+    }
+  }
 
   return {
     isValid: true,

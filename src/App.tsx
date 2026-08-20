@@ -332,7 +332,7 @@ export const App: React.FC = () => {
             >
               <div className="flex items-center gap-2.5">
                 <BookOpen className="w-4 h-4 text-slate-500" />
-                <span>运筹手册 (单代号理论)</span>
+                <span>运筹手册 (网络理论)</span>
               </div>
               <span className="text-[10px] text-blue-600 font-mono">AON</span>
             </button>

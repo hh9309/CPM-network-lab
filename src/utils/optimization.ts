@@ -1,5 +1,7 @@
-import { Task, CPMResult, CrashingStep } from "../types";
+import { Task, CPMResult, CrashingStep, DailyResourceItem, ResourceOptimizationResult } from "../types";
 import { calculateCPM } from "./cpm";
+
+export type { DailyResourceItem, ResourceOptimizationResult };
 
 export interface TimeCostOptimizationResult {
   steps: CrashingStep[];
@@ -125,29 +127,6 @@ export function performTimeCostOptimization(
 }
 
 // Resource Profile Calculation & Leveling (削峰填谷)
-export interface DailyResourceItem {
-  day: number;
-  earlyDemand: number;
-  lateDemand: number;
-  leveledDemand?: number;
-  activeEarlyTasks: string[];
-  activeLateTasks: string[];
-  activeLeveledTasks?: string[];
-  isOverloaded?: boolean;
-}
-
-export interface ResourceOptimizationResult {
-  dailyProfile: DailyResourceItem[];
-  maxDailyEarly: number;
-  maxDailyLate: number;
-  maxDailyLeveled: number;
-  varianceEarly: number;
-  varianceLate: number;
-  varianceLeveled: number;
-  limitThreshold: number;
-  overloadedDaysCount: number;
-}
-
 export function calculateResourceProfiles(
   tasks: Task[],
   cpmResult: CPMResult,

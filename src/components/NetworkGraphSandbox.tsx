@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { 
   forceSimulation, 
   forceLink, 
@@ -75,6 +75,17 @@ export const NetworkGraphSandbox: React.FC<NetworkGraphSandboxProps> = ({
   } | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Set of critical directed edges derived directly from criticalPaths
+  const criticalEdgesSet = useMemo(() => {
+    const set = new Set<string>();
+    (cpmResult.criticalPaths || []).forEach((path) => {
+      for (let i = 0; i < path.length - 1; i++) {
+        set.add(`${path[i]}->${path[i + 1]}`);
+      }
+    });
+    return set;
+  }, [cpmResult.criticalPaths]);
 
   // Listen for Escape key to exit fullscreen
   useEffect(() => {
@@ -441,10 +452,26 @@ export const NetworkGraphSandbox: React.FC<NetworkGraphSandboxProps> = ({
             <span>单代号网络图 (AON 六参数)</span>
           </div>
 
+          {/* Dynamic Real-time Critical Path Badge */}
+          {cpmResult.criticalPaths && cpmResult.criticalPaths.length > 0 && (
+            <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 shadow-2xs animate-in fade-in duration-300">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+              </span>
+              <span className="font-semibold text-rose-950">
+                实时关键路线 (Tc={cpmResult.projectDuration}d):
+              </span>
+              <span className="font-mono font-bold text-rose-700">
+                {cpmResult.criticalPaths.map((p) => p.join(" ➔ ")).join(" | ")}
+              </span>
+            </div>
+          )}
+
           <div className="hidden md:flex items-center space-x-2 text-xs text-slate-500">
             <span className="flex items-center space-x-1">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
-              <span className="font-medium text-rose-700">关键路径 (TF=0)</span>
+              <span className="font-medium text-rose-700">关键工序 (TF=0)</span>
             </span>
             <span>·</span>
             <span className="flex items-center space-x-1">
@@ -610,9 +637,10 @@ export const NetworkGraphSandbox: React.FC<NetworkGraphSandboxProps> = ({
 
                   // Check if this dependency lies on the critical path
                   const isEdgeCritical =
-                    cpmResult.taskDetails[predId]?.isCritical &&
-                    cpmResult.taskDetails[task.id]?.isCritical &&
-                    cpmResult.taskDetails[predId]?.ef === cpmResult.taskDetails[task.id]?.es;
+                    criticalEdgesSet.has(`${predId}->${task.id}`) ||
+                    (Boolean(cpmResult.taskDetails[predId]?.isCritical) &&
+                      Boolean(cpmResult.taskDetails[task.id]?.isCritical) &&
+                      Math.abs((cpmResult.taskDetails[predId]?.ef ?? -1) - (cpmResult.taskDetails[task.id]?.es ?? -2)) < 0.001);
 
                   // Smooth cubic bezier S-curve
                   const dx = Math.max(30, (endX - startX) * 0.45);
